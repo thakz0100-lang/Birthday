@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff5f8f, #ff9a9e);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .container {
+        width: 92%;
+        max-width: 420px;
+        padding: 30px 20px;
+        text-align: center;
+        background: rgba(255,255,255,0.15);
+        border-radius: 25px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        color: white;
+    }
+
+    h1 {
+        font-size: 28px;
+        animation: fadeIn 2s;
+    }
+
+    .typing {
+        font-size: 16px;
+        margin-top: 15px;
+        min-height: 70px;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 12px 24px;
+        font-size: 16px;
+        border: none;
+        border-radius: 30px;
+        background: #ff4d6d;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 0 15px rgba(255,77,109,0.7);
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .final-message {
+        margin-top: 20px;
+        font-size: 16px;
+        line-height: 1.7;
+        animation: fadeInUp 2s;
+    }
+
+    .note {
+        margin-top: 14px;
+        font-style: italic;
+        color: #ffe0e9;
+    }
+
+    .quote {
+        margin-top: 18px;
+        padding: 14px;
+        border-left: 4px solid #ffd1dc;
+        background: rgba(255,255,255,0.12);
+        border-radius: 10px;
+        font-style: italic;
+        color: #fff;
+    }
+
+    .signature {
+        margin-top: 18px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 22px;
+        animation: float 6s linear infinite;
+        color: #ff4d6d;
+    }
+
+    @keyframes float {
+        to {
+            transform: translateY(-110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="birthday.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Happy Birthday My Love koshiii 🎂❤️</h1>
+
+    <div class="typing" id="typing"></div>
+
+    <button onclick="showLove()">Tap for a Surprise 💝</button>
+
+    <div id="love" class="final-message hidden">
+        <p>
+            On this beautiful day, the universe gave me the most precious gift — <b>you</b> 💕  
+            Every smile of yours lights up my darkest days.
+        </p>
+
+        <p class="note">You are my calm in chaos, my warmth in cold days 🌙</p>
+
+        <!-- 💌 YOUR QUOTE ADDED HERE -->
+        <div class="quote">
+            I texted you for the first time on <b>July 10th</b> —  
+            the day God planned to make my life truly meaningful.  
+            I believe God made me wait all those years just for you.  
+            I promise to stay true to you until my very last breath ❤️
+        </div>
+
+        <p class="note">
+            No matter where life takes us,  
+            my heart will always find its way back to you 🌹
+        </p>
+
+        <div class="signature">
+            Forever yours ❤️<br>
+            – Thakshilan
+        </div>
+    </div>
+</div>
+
+<script>
+    const messages = [
+        "Today is special because YOU were born 🌸",
+        "The world became brighter that day ✨",
+        "And my life became beautiful when you entered it 💖",
+        "You are my always, my forever ❤️"
+    ];
+
+    let msgIndex = 0;
+    let charIndex = 0;
+    const typing = document.getElementById("typing");
+    const music = document.getElementById("music");
+
+    function typeText() {
+        if (charIndex < messages[msgIndex].length) {
+            typing.innerHTML += messages[msgIndex].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeText, 45);
+        } else {
+            setTimeout(() => {
+                typing.innerHTML = "";
+                charIndex = 0;
+                msgIndex = (msgIndex + 1) % messages.length;
+                typeText();
+            }, 1500);
+        }
+    }
+    typeText();
+
+    function showLove() {
+        document.getElementById("love").classList.remove("hidden");
+        music.play();
+    }
+
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 350);
+</script>
+
+</body>
+</html>
